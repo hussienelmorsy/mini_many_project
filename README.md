@@ -92,4 +92,5 @@ This is a demo, not a shipped app:
 - The orders screen is a designed empty state, not a live order history
 - The catalog comes from `MockCatalogDataSource`; there is no backend in this repo
 
-The repository root also holds the brand logo files (`Logo/`) and a screen recording of the app; the Flutter project itself is entirely inside `mini_many/`.
+Outside `mini_many/` the repository holds the brand logo files in `Logo/`, and in `media/` a screen recording of the app and the logo source PDF. The Flutter project itself is entirely inside `mini_many/`.
+
