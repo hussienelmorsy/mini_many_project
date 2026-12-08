@@ -1,0 +1,30 @@
+name: Add screenshots
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download screenshots
+        run: |
+          mkdir -p docs/screenshots
+          curl -fsSL -o docs/screenshots/home.png "https://api.instinct.com/-/api/r/01M9B9A448C6J7PXK6JDS5HYJ9/cloud-browser-20261208-165537.png?e=1796835339&s=8f80563ddcd3db07f369ae2836454086"
+          curl -fsSL -o docs/screenshots/menu.png "https://api.instinct.com/-/api/r/01M9B9AKAG52R8HCQRKSYYTHFJ/cloud-browser-20261208-165554.png?e=1796835354&s=275f188e9dc9b49d40b1968f0a12838a"
+          curl -fsSL -o docs/screenshots/cart.png "https://api.instinct.com/-/api/r/01M9B9B87BT5QR52ZWMVPM4K5V/cloud-browser-20261208-165616.png?e=1796835376&s=643bc644a26cee4da2e5be816dcdd056"
+          curl -fsSL -o docs/screenshots/orders.png "https://api.instinct.com/-/api/r/01M9B9C2SJEV16X82HXVR08643/cloud-browser-20261208-165643.png?e=1796835403&s=894ec56787621d1ed5235e951e4b11d3"
+          ls -l docs/screenshots
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/add-screenshots.yml
+          git add docs/screenshots
+          git commit -m "Add screenshots of the live web demo"
+          git push
