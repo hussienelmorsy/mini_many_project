@@ -1,0 +1,44 @@
+name: Refresh menu and cart screenshots
+
+on:
+  push:
+    paths:
+      - '.github/workflows/refresh-screenshots.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the fresh captures
+        run: |
+          set -e
+          curl -fsSL -o docs/screenshots/menu.png 'https://api.instinct.com/-/api/r/01M9BSMCVFY2WX7JTKD78VBYMG/cloud-browser-20261208-214053.png?e=1796852453&s=df064d54bf045756a6006864f1044d07'
+          curl -fsSL -o docs/screenshots/cart.png 'https://api.instinct.com/-/api/r/01M9BSKKQ35E89HBZAGCPSBPD8/cloud-browser-20261208-214027.png?e=1796852427&s=65dfdff68cd3fd9ed1dcebb507153a98'
+          python3 - <<'CHK'
+          import struct, os
+          for name in ('menu.png', 'cart.png'):
+              p = 'docs/screenshots/' + name
+              with open(p, 'rb') as f:
+                  head = f.read(24)
+              assert head[:8] == b'\x89PNG\r\n\x1a\n', p
+              w, h = struct.unpack('>II', head[16:24])
+              size = os.path.getsize(p)
+              print(p, w, h, size)
+              assert (w, h) == (390, 844), p
+              assert size > 10000, p
+          CHK
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git rm -q .github/workflows/refresh-screenshots.yml
+          git add -A
+          git commit -m "Refresh menu and cart screenshots with the real product photos"
+          git push origin HEAD:main
