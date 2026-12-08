@@ -10,6 +10,7 @@ class Product extends Equatable {
     required this.price,
     required this.artworkKey,
     this.imageUrl,
+    this.imageAsset,
     this.isFeatured = false,
   });
 
@@ -20,6 +21,7 @@ class Product extends Equatable {
   final double price;
   final String artworkKey;
   final String? imageUrl;
+  final String? imageAsset;
   final bool isFeatured;
 
   @override
@@ -31,6 +33,7 @@ class Product extends Equatable {
     price,
     artworkKey,
     imageUrl,
+    imageAsset,
     isFeatured,
   ];
 }

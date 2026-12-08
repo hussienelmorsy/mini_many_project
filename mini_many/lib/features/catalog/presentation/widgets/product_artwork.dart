@@ -13,6 +13,30 @@ class ProductArtwork extends StatelessWidget {
   final Product product;
   final BorderRadius borderRadius;
 
+  Widget _buildImage() {
+    if (product.imageAsset != null) {
+      return Image.asset(
+        product.imageAsset!,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) =>
+            _FallbackArtwork(artworkKey: product.artworkKey),
+      );
+    }
+    if (product.imageUrl != null) {
+      return Image.network(
+        product.imageUrl!,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) =>
+            _FallbackArtwork(artworkKey: product.artworkKey),
+        loadingBuilder: (context, child, progress) {
+          if (progress == null) return child;
+          return _FallbackArtwork(artworkKey: product.artworkKey);
+        },
+      );
+    }
+    return _FallbackArtwork(artworkKey: product.artworkKey);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
@@ -22,18 +46,7 @@ class ProductArtwork extends StatelessWidget {
         label: product.name.resolve(
           Localizations.localeOf(context).languageCode,
         ),
-        child: product.imageUrl == null
-            ? _FallbackArtwork(artworkKey: product.artworkKey)
-            : Image.network(
-                product.imageUrl!,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    _FallbackArtwork(artworkKey: product.artworkKey),
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return _FallbackArtwork(artworkKey: product.artworkKey);
-                },
-              ),
+        child: _buildImage(),
       ),
     );
   }

@@ -14,6 +14,7 @@ class ProductModel {
     required this.artworkKey,
     required this.isFeatured,
     this.imageUrl,
+    this.imageAsset,
   });
 
   factory ProductModel.fromJson(Map<String, Object?> json) {
@@ -27,6 +28,7 @@ class ProductModel {
       price: (json['price']! as num).toDouble(),
       artworkKey: json['artwork_key']! as String,
       imageUrl: json['image_url'] as String?,
+      imageAsset: json['image_asset'] as String?,
       isFeatured: json['is_featured'] as bool? ?? false,
     );
   }
@@ -40,6 +42,7 @@ class ProductModel {
   final double price;
   final String artworkKey;
   final String? imageUrl;
+  final String? imageAsset;
   final bool isFeatured;
 
   Product toEntity() {
@@ -51,6 +54,7 @@ class ProductModel {
       price: price,
       artworkKey: artworkKey,
       imageUrl: imageUrl,
+      imageAsset: imageAsset,
       isFeatured: isFeatured,
     );
   }

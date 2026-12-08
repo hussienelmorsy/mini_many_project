@@ -59,6 +59,7 @@ class MockCatalogDataSource implements CatalogDataSource {
               'Lemon and pomegranate vine leaves with red and white cabbage.',
           'price': 24.0,
           'artwork_key': 'leaves',
+          'image_asset': 'assets/products/mix_roll.jpg',
           'is_featured': true,
         },
         {
@@ -70,6 +71,7 @@ class MockCatalogDataSource implements CatalogDataSource {
           'description_en': 'Lemon and pomegranate molasses, 165 pieces.',
           'price': 24.0,
           'artwork_key': 'roll',
+          'image_asset': 'assets/products/vine_roll.jpg',
           'is_featured': true,
         },
         {
@@ -82,6 +84,7 @@ class MockCatalogDataSource implements CatalogDataSource {
               'A premium kubba selection with elegant presentation.',
           'price': 21.0,
           'artwork_key': 'savory',
+          'image_asset': 'assets/products/kubba_square.jpg',
           'is_featured': true,
         },
         {
@@ -93,6 +96,7 @@ class MockCatalogDataSource implements CatalogDataSource {
           'description_en': 'A savory selection for gatherings and occasions.',
           'price': 24.0,
           'artwork_key': 'savory',
+          'image_asset': 'assets/products/savory_three.jpg',
           'is_featured': true,
         },
         {
@@ -135,6 +139,7 @@ class MockCatalogDataSource implements CatalogDataSource {
               'A premium chocolate selection for gifting and hosting.',
           'price': 22.0,
           'artwork_key': 'chocolate',
+          'image_asset': 'assets/products/chocolate_box.jpg',
         },
       ],
     };
