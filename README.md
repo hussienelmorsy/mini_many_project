@@ -4,6 +4,18 @@ Cross-platform ordering app for Mini & Many, built with Flutter. Feature-first c
 
 The catalog is mock data behind repository contracts, so the UI and business rules already work against a stable interface and a real backend can be dropped in later.
 
+**Live web demo:** https://hussienelmorsy.github.io/mini_many_project/
+
+## Screenshots
+
+From the live web demo at 390x844 (iPhone 12/13 size).
+
+| Home | Menu | Cart | Orders |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Menu](docs/screenshots/menu.png) | ![Cart](docs/screenshots/cart.png) | ![Orders](docs/screenshots/orders.png) |
+
+The demo runs the mock catalog, so the menu is populated but the cart never leaves the browser and checkout is not wired to a backend.
+
 ## What it does
 
 - Catalog browsing with categories, top-selling items and offers
@@ -93,4 +105,3 @@ This is a demo, not a shipped app:
 - The catalog comes from `MockCatalogDataSource`; there is no backend in this repo
 
 Outside `mini_many/` the repository holds the brand logo files in `Logo/`, and in `media/` a screen recording of the app and the logo source PDF. The Flutter project itself is entirely inside `mini_many/`.
-
